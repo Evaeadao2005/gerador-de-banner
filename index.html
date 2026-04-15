@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Banner Azul e Branco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --blue: #0d5ce0;
+      --blue-deep: #0947ad;
+      --blue-soft: #2a79ee;
+      --paper: #ffffff;
+      --ink: #173c78;
+      --ink-soft: #6e84a8;
+      --line: #dbe5f7;
+      --panel-shadow: 0 24px 60px rgba(17, 64, 145, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      padding: 24px;
+      font-family: "Montserrat", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4ff, #f7f9fd);
+    }
+
+    .app {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel,
+    .workspace {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--panel-shadow);
+    }
+
+    .panel {
+      position: sticky;
+      top: 24px;
+      padding: 24px;
+    }
+
+    .workspace {
+      padding: 22px;
+    }
+
+    .eyebrow,
+    .pill,
+    .metaChip,
+    label,
+    .rangeValue,
+    .workspaceLabel {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #edf4ff;
+      color: var(--blue-deep);
+      font-size: 11px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-soft), var(--blue));
+    }
+
+    h1,
+    .sectionTitle,
+    .workspaceTitle,
+    .brandTop,
+    .brandBottom,
+    .offerPill,
+    .titleText,
+    .priceText,
+    .ctaText {
+      font-family: "Montserrat", Arial, sans-serif;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: 31px;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      margin: 0 0 20px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .section {
+      margin-bottom: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fbfdff;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .sectionHead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sectionTitle {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .sectionHint,
+    .workspaceSub,
+    .hint,
+    .uploadMeta {
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .sectionHint {
+      margin: 4px 0 0;
+    }
+
+    .pill,
+    .metaChip {
+      white-space: nowrap;
+      font-size: 11px;
+      color: var(--blue-deep);
+      background: #f1f5fd;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .pill {
+      padding: 8px 10px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    input,
+    textarea,
+    select,
+    button {
+      font: inherit;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #b3ccf7;
+      box-shadow: 0 0 0 4px rgba(43, 126, 240, 0.12);
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .upload {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+    }
+
+    .uploadTitle {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .fileBtn,
+    .ghostBtn,
+    .primaryBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .fileBtn:hover,
+    .ghostBtn:hover,
+    .primaryBtn:hover {
+      transform: translateY(-1px);
+    }
+
+    .fileBtn {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #f0f5fe;
+      color: var(--blue-deep);
+    }
+
+    .fileBtn input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .ghostBtn {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .primaryBtn {
+      padding: 15px 18px;
+      border: 0;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--blue-soft), var(--blue));
+      box-shadow: 0 14px 26px rgba(18, 88, 210, 0.22);
+    }
+
+    .buttonRow {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .buttonRowEqual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .rangeWrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rangeHead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rangeValue {
+      font-size: 12px;
+      color: var(--blue);
+    }
+
+    input[type="range"] {
+      appearance: none;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b6d0fb, #eaf1fe);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-soft), var(--blue));
+      box-shadow: 0 0 0 4px rgba(43, 126, 240, 0.14);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-soft), var(--blue));
+      box-shadow: 0 0 0 4px rgba(43, 126, 240, 0.14);
+      cursor: pointer;
+    }
+
+    .workspaceHead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .workspaceLabel {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .workspaceTitle {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.05em;
+    }
+
+    .workspaceSub {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .metaChip {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 920px;
+      display: grid;
+      place-items: center;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f2f6fd, #eef4ff);
+      overflow: hidden;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(17, 64, 145, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 64, 145, 0.04) 1px, transparent 1px);
+      background-size: 34px 34px;
+      pointer-events: none;
+    }
+
+    .previewScaler {
+      position: relative;
+      z-index: 1;
+    }
+
+    #art {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 900px;
+      height: 900px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0d5ce0 0 52%, #ffffff 52% 100%);
+      box-shadow: 0 40px 80px rgba(20, 56, 109, 0.18);
+      --product-scale: 1.08;
+      --product-x: 0px;
+      --product-y: 0px;
+      --logo-scale: 1.28;
+      --logo-x: 0px;
+      --logo-y: 0px;
+      --contact-icon-size: 56px;
+    }
+
+    #art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 23% 16%, rgba(255, 255, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 81% 12%, rgba(255, 255, 255, 0.11), transparent 18%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 40%);
+      pointer-events: none;
+    }
+
+    .artPaperTexture,
+    .artBlueBeam {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .artBlueBeam {
+      background: radial-gradient(circle at 28% 28%, rgba(255, 255, 255, 0.12), transparent 34%);
+      opacity: 0.9;
+    }
+
+    .artPaperTexture::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 45%;
+      opacity: 0.05;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(15, 72, 170, 0.9) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(15, 72, 170, 0.7) 0 1px, transparent 1px 4px);
+    }
+    .artInner {
+      position: absolute;
+      inset: 34px 40px 30px 40px;
+      display: grid;
+      grid-template-columns: 392px minmax(0, 1fr);
+      grid-template-rows: 118px auto auto 1fr auto;
+      column-gap: 28px;
+      row-gap: 12px;
+      z-index: 1;
+    }
+
+    .productStage {
+      grid-column: 1;
+      grid-row: 1 / span 5;
+      align-self: end;
+      position: relative;
+      height: 760px;
+      isolation: isolate;
+    }
+
+    .productFloorShadow {
+      position: absolute;
+      left: 44px;
+      right: 86px;
+      bottom: 60px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(10, 53, 130, 0.16) 0%, rgba(10, 53, 130, 0.08) 35%, rgba(10, 53, 130, 0) 74%);
+      filter: blur(10px);
+      display: none;
+    }
+
+    .productShadowShape,
+    .productImage,
+    .productPlaceholder {
+      position: absolute;
+      left: 45%;
+      bottom: 78px;
+      transform-origin: center bottom;
+    }
+
+    .productShadowShape {
+      display: none;
+      max-width: calc(100% * var(--product-scale));
+      max-height: calc(100% * var(--product-scale));
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      opacity: 0.16;
+      filter: blur(10px);
+      transform: translate(calc(-50% + var(--product-x)), calc(8px + var(--product-y))) scale(0.98, 0.92);
+    }
+
+    .productImage {
+      display: none;
+      max-width: calc(100% * var(--product-scale));
+      max-height: calc(100% * var(--product-scale));
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: translate(calc(-50% + var(--product-x)), var(--product-y));
+      filter: drop-shadow(0 10px 12px rgba(8, 38, 102, 0.1)) drop-shadow(0 26px 30px rgba(8, 38, 102, 0.18));
+    }
+
+    .productPlaceholder {
+      width: 300px;
+      max-width: calc(100% * var(--product-scale));
+      padding: 28px 26px;
+      border: 2px dashed rgba(12, 93, 224, 0.24);
+      border-radius: 28px;
+      background: #ffffff;
+      color: #7082a1;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(14, 54, 120, 0.08);
+      transform: translate(calc(-50% + var(--product-x)), var(--product-y));
+    }
+
+    .productPlaceholder strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .productPlaceholder span {
+      display: block;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .logoStage {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      justify-self: end;
+      width: 100%;
+      min-height: 124px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+    }
+
+    .logoFallback {
+      text-align: center;
+      color: #ffffff;
+      text-transform: uppercase;
+      transform: translate(var(--logo-x), var(--logo-y)) scale(min(var(--logo-scale), 1.35));
+      transform-origin: center top;
+    }
+
+    .brandTop {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      line-height: 1;
+    }
+
+    .brandBottom {
+      display: block;
+      margin-top: 4px;
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 0.84;
+    }
+
+    .brandLogo {
+      display: none;
+      width: calc(230px * var(--logo-scale));
+      max-width: min(100%, 320px);
+      max-height: 148px;
+      object-fit: contain;
+      transform: translate(var(--logo-x), var(--logo-y));
+      transform-origin: center top;
+    }
+
+    .logoStage.hasLogo .brandLogo {
+      display: block;
+    }
+
+    .logoStage.hasLogo .logoFallback {
+      display: none;
+    }
+
+    .contentStage {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      justify-items: end;
+      display: grid;
+      gap: 12px;
+      padding-top: 2px;
+      text-align: right;
+    }
+
+    .offerPill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 10px 18px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .offerPill.isHidden {
+      display: none;
+    }
+
+    .titleText {
+      margin: 0;
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .offerStage {
+      grid-column: 2;
+      grid-row: 3;
+      align-self: start;
+      justify-items: end;
+      display: grid;
+      gap: 14px;
+      padding-top: 2px;
+    }
+
+    .pricePanel,
+    .ctaPanel {
+      width: min(100%, 372px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      border: 1px solid #4f8ef0;
+      background: linear-gradient(180deg, #1b66e2, #094cb9);
+      box-shadow: 0 14px 24px rgba(10, 53, 130, 0.18);
+    }
+    .pricePanel {
+      min-height: 106px;
+      padding: 14px 26px 12px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pricePrefix {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .pricePrefix.isHidden,
+    .offerNote.isHidden {
+      display: none;
+    }
+
+    .priceText {
+      color: #ffffff;
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 0.84;
+      letter-spacing: -0.08em;
+      text-align: center;
+    }
+
+    .ctaPanel {
+      min-height: 72px;
+      padding: 12px 20px 10px;
+      background: linear-gradient(180deg, #1561dc, #0c56cf);
+    }
+
+    .ctaText {
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .offerNote {
+      color: rgba(23, 60, 120, 0.84);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      text-align: right;
+    }
+
+    .contactStage {
+      grid-column: 2;
+      grid-row: 4;
+      align-self: start;
+      display: grid;
+      gap: 16px;
+      padding-top: 24px;
+    }
+
+    .contactRow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .contactRow span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contactIcon {
+      display: block;
+      width: var(--contact-icon-size);
+      height: var(--contact-icon-size);
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+
+    .addressLine {
+      grid-column: 1 / -1;
+      grid-row: 5;
+      align-self: end;
+      padding: 8px 10px 0;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    @media (max-width: 1280px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: relative;
+        top: 0;
+      }
+    }
+
+    @media (max-width: 880px) {
+      body {
+        padding: 14px;
+      }
+
+      .panel,
+      .workspace {
+        border-radius: 24px;
+      }
+
+      .row,
+      .buttonRow,
+      .buttonRowEqual {
+        grid-template-columns: 1fr;
+      }
+
+      .workspaceHead {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .meta {
+        justify-content: flex-start;
+      }
+
+      .stage {
+        min-height: 620px;
+        padding: 18px;
+      }
+
+      .upload {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .actions > * {
+        flex: 1 1 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <div class="eyebrow">Azul + Branco</div>
+      <h1>Banner com layout mais rígido e pronto para conversão.</h1>
+      <p class="lead">Tudo fica separado por áreas fixas: produto, logo, selo, título, preço, CTA, contatos e endereço. Isso reduz quebra visual na exportação.</p>
+
+      <section class="section">
+        <div class="sectionHead">
+          <div>
+            <h2 class="sectionTitle">Conteúdo</h2>
+            <p class="sectionHint">Agora o selo superior também é editável.</p>
+          </div>
+          <div class="pill">Live</div>
+        </div>
+        <div class="grid">
+          <div class="row">
+            <div class="field">
+              <label for="brandInput">Marca</label>
+              <input id="brandInput" value="Espaço Cor">
+            </div>
+            <div class="field">
+              <label for="offerInput">Selo</label>
+              <input id="offerInput" value="OFERTA DA SEMANA">
+            </div>
+          </div>
+          <div class="field">
+            <label for="titleInput">Título</label>
+            <textarea id="titleInput">TINTA AUTOMOTIVA
+POLIÉSTER WEG
+900ML</textarea>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="priceInput">Preço</label>
+              <input id="priceInput" value="R$39,90">
+            </div>
+            <div class="field">
+              <label for="ctaInput">CTA</label>
+              <input id="ctaInput" value="COMPRE AGORA!">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="pricePrefixInput">Prefixo do preço</label>
+              <input id="pricePrefixInput" value="A PARTIR DE">
+            </div>
+            <div class="field">
+              <label for="noteInput">Aviso pequeno</label>
+              <input id="noteInput" value="Consulte cores">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <div>
+            <h2 class="sectionTitle">Texto</h2>
+            <p class="sectionHint">Ajuste escala dos blocos tipográficos do banner sem perder a estrutura.</p>
+          </div>
+          <div class="pill">Type</div>
+        </div>
+        <div class="grid">
+          <div class="row">
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="offerScaleInput">Selo</label><span class="rangeValue" id="offerScaleValue">100%</span></div>
+              <input type="range" id="offerScaleInput" min="70" max="150" step="1" value="100">
+            </div>
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="titleScaleInput">Título</label><span class="rangeValue" id="titleScaleValue">100%</span></div>
+              <input type="range" id="titleScaleInput" min="70" max="150" step="1" value="100">
+            </div>
+          </div>
+          <div class="row">
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="priceScaleInput">Preço</label><span class="rangeValue" id="priceScaleValue">100%</span></div>
+              <input type="range" id="priceScaleInput" min="70" max="150" step="1" value="100">
+            </div>
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="ctaScaleInput">CTA</label><span class="rangeValue" id="ctaScaleValue">100%</span></div>
+              <input type="range" id="ctaScaleInput" min="70" max="150" step="1" value="100">
+            </div>
+          </div>
+          <div class="row">
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="contactScaleInput">Contato</label><span class="rangeValue" id="contactScaleValue">100%</span></div>
+              <input type="range" id="contactScaleInput" min="70" max="160" step="1" value="100">
+            </div>
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="addressScaleInput">Endereço</label><span class="rangeValue" id="addressScaleValue">100%</span></div>
+              <input type="range" id="addressScaleInput" min="70" max="160" step="1" value="100">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <div>
+            <h2 class="sectionTitle">Arquivos</h2>
+            <p class="sectionHint">A logo importada entra no topo direito. O produto continua com sombra baseada no PNG sem fundo.</p>
+          </div>
+          <div class="pill">Assets</div>
+        </div>
+        <div class="grid">
+          <div class="upload">
+            <div>
+              <span class="uploadTitle">Imagem do produto</span>
+              <div class="uploadMeta" id="productMeta">Nenhum arquivo selecionado</div>
+            </div>
+            <div class="actions">
+              <label class="fileBtn">Selecionar<input type="file" id="productFile" accept="image/*"></label>
+              <button type="button" class="ghostBtn" id="clearProductBtn">Limpar</button>
+            </div>
+          </div>
+          <div class="upload">
+            <div>
+              <span class="uploadTitle">Importar logo</span>
+              <div class="uploadMeta" id="logoMeta">Nenhum arquivo selecionado</div>
+            </div>
+            <div class="actions">
+              <label class="fileBtn">Selecionar<input type="file" id="logoFile" accept="image/png,image/webp,image/svg+xml,image/jpeg"></label>
+              <button type="button" class="ghostBtn" id="clearLogoBtn">Limpar</button>
+            </div>
+          </div>
+          <div class="rangeWrap">
+            <div class="rangeHead"><label for="scaleInput">Escala do produto</label><span class="rangeValue" id="scaleValue">112%</span></div>
+            <input type="range" id="scaleInput" min="0.8" max="1.28" step="0.01" value="1.12">
+          </div>
+          <div class="row">
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="productXInput">Produto horizontal</label><span class="rangeValue" id="productXValue">-18</span></div>
+              <input type="range" id="productXInput" min="-120" max="120" step="1" value="-18">
+            </div>
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="productYInput">Produto vertical</label><span class="rangeValue" id="productYValue">-118</span></div>
+              <input type="range" id="productYInput" min="-160" max="100" step="1" value="-118">
+            </div>
+          </div>
+          <div class="row">
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="logoScaleInput">Tamanho da logo</label><span class="rangeValue" id="logoScaleValue">128%</span></div>
+              <input type="range" id="logoScaleInput" min="0.7" max="1.8" step="0.01" value="1.28">
+            </div>
+            <div class="rangeWrap">
+              <div class="rangeHead"><label for="logoXInput">Logo horizontal</label><span class="rangeValue" id="logoXValue">0</span></div>
+              <input type="range" id="logoXInput" min="-120" max="120" step="1" value="0">
+            </div>
+          </div>
+          <div class="rangeWrap">
+            <div class="rangeHead"><label for="logoYInput">Logo vertical</label><span class="rangeValue" id="logoYValue">0</span></div>
+            <input type="range" id="logoYInput" min="-80" max="80" step="1" value="0">
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="sectionHead">
+          <div>
+            <h2 class="sectionTitle">Contato</h2>
+            <p class="sectionHint">Os ícones foram simplificados para evitar quebra visual na exportação.</p>
+          </div>
+          <div class="pill">Footer</div>
+        </div>
+        <div class="grid">
+          <div class="row">
+            <div class="field">
+              <label for="waInput">WhatsApp</label>
+              <input id="waInput" value="(88) 99621-3293">
+            </div>
+            <div class="field">
+              <label for="igInput">Instagram</label>
+              <input id="igInput" value="@espacocortintas">
+            </div>
+          </div>
+          <div class="rangeWrap">
+            <div class="rangeHead"><label for="iconSizeInput">Tamanho dos ícones</label><span class="rangeValue" id="iconSizeValue">56px</span></div>
+            <input type="range" id="iconSizeInput" min="36" max="80" step="1" value="56">
+          </div>
+          <div class="field">
+            <label for="addressInput">Endereço</label>
+            <input id="addressInput" value="Av. Carlos Roberto Costa, 977 - Veneza, Iguatu - CE">
+          </div>
+          <div class="buttonRow">
+            <button type="button" class="primaryBtn" id="exportBtn">Exportar PNG 3x</button>
+            <button type="button" class="ghostBtn" id="restoreBtn">Restaurar exemplo</button>
+          </div>
+          <div class="hint" id="statusNote">Exportação pronta.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <div>
+            <h2 class="sectionTitle">Predefinições</h2>
+            <p class="sectionHint">Salve ajustes locais, exporte para JSON e importe presets de volta para o gerador.</p>
+          </div>
+          <div class="pill">Preset</div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="presetSelect">Biblioteca local</label>
+            <select id="presetSelect">
+              <option value="">Sem predefinições salvas</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="presetNameInput">Nome da predefinição</label>
+              <input id="presetNameInput" placeholder="Ex.: tinta-weg-promocao">
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <button type="button" class="primaryBtn" id="savePresetBtn">Salvar localmente</button>
+            </div>
+          </div>
+          <div class="buttonRowEqual">
+            <button type="button" class="ghostBtn" id="applyPresetBtn">Aplicar salva</button>
+            <button type="button" class="ghostBtn" id="deletePresetBtn">Excluir salva</button>
+          </div>
+          <div class="buttonRowEqual">
+            <button type="button" class="ghostBtn" id="exportPresetBtn">Exportar preset</button>
+            <label class="fileBtn">Importar preset<input type="file" id="importPresetFile" accept="application/json,.json"></label>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspaceHead">
+        <div>
+          <p class="workspaceLabel">Preview</p>
+          <h2 class="workspaceTitle">Composição ajustada para anúncio</h2>
+          <p class="workspaceSub">Sem glow branco no texto e com áreas mais previsíveis para PNG transparente e logo importada.</p>
+        </div>
+        <div class="meta">
+          <div class="metaChip">900 base</div>
+          <div class="metaChip">Azul e branco</div>
+          <div class="metaChip">Sem sobreposição</div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="previewScaler" id="previewScaler">
+          <div id="art">
+            <div class="artBlueBeam"></div>
+            <div class="artPaperTexture"></div>
+            <div class="artInner">
+              <div class="productStage">
+                <div class="productFloorShadow" id="productFloorShadow"></div>
+                <img class="productShadowShape" id="productShadowShape" alt="Sombra do produto">
+                <div class="productPlaceholder" id="productPlaceholder">
+                  <strong>Produto em destaque</strong>
+                  <span>Carregue aqui a imagem principal recortada.</span>
+                </div>
+                <img class="productImage" id="product" alt="Produto">
+              </div>
+
+              <div class="logoStage" id="logoStage">
+                <div class="logoFallback">
+                  <span class="brandTop" id="brandTop">ESPAÇO</span>
+                  <span class="brandBottom" id="brandBottom">COR</span>
+                </div>
+                <img class="brandLogo" id="logo" alt="Logo da marca">
+              </div>
+
+              <div class="contentStage">
+                <div class="offerPill" id="offerPreview">OFERTA DA SEMANA</div>
+                <div class="titleText" id="titlePreview">TINTA AUTOMOTIVA<br>POLIÉSTER WEG<br>900ML</div>
+              </div>
+
+              <div class="offerStage">
+                <div class="pricePanel"><div class="pricePrefix" id="pricePrefixPreview">A PARTIR DE</div><div class="priceText" id="pricePreview">R$39,90</div></div>
+                <div class="ctaPanel"><div class="ctaText" id="ctaPreview">COMPRE AGORA!</div></div>
+                <div class="offerNote" id="notePreview">Consulte cores</div>
+              </div>
+
+              <div class="contactStage">
+                <div class="contactRow">
+                  <svg class="contactIcon" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="24" fill="#25D366"></circle>
+                    <path fill="#FFFFFF" d="M24.04 11.2c-6.88 0-12.45 5.57-12.45 12.45 0 2.2.58 4.36 1.67 6.25l-1.79 6.54 6.7-1.76a12.37 12.37 0 0 0 5.88 1.5h.01c6.87 0 12.45-5.58 12.45-12.45S30.92 11.2 24.04 11.2Zm7.24 17.46c-.3.83-1.75 1.58-2.41 1.68-.62.09-1.4.13-2.26-.15-.53-.17-1.2-.39-2.08-.77-3.66-1.58-6.04-5.26-6.22-5.5-.18-.25-1.48-1.97-1.48-3.76 0-1.79.94-2.67 1.27-3.03.33-.36.72-.45.96-.45.24 0 .48 0 .69.02.22.01.52-.08.81.62.3.72 1.01 2.46 1.1 2.64.09.18.15.39.03.63-.12.24-.18.39-.36.6-.18.21-.38.47-.54.62-.18.18-.36.38-.15.75.21.36.95 1.57 2.04 2.54 1.41 1.25 2.6 1.63 2.97 1.81.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.12 2.11.99 2.47 1.17.36.18.6.27.69.42.09.15.09.87-.21 1.7Z"></path>
+                  </svg>
+                  <span id="waPreview">(88) 99621-3293</span>
+                </div>
+                <div class="contactRow">
+                  <svg class="contactIcon" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="igGradientStable" x1="7.6" y1="40.4" x2="40.4" y2="7.6" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#feda75"></stop>
+                        <stop offset="0.24" stop-color="#fa7e1e"></stop>
+                        <stop offset="0.52" stop-color="#d62976"></stop>
+                        <stop offset="0.78" stop-color="#962fbf"></stop>
+                        <stop offset="1" stop-color="#4f5bd5"></stop>
+                      </linearGradient>
+                    </defs>
+                    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#igGradientStable)"></rect>
+                    <rect x="12.5" y="12.5" width="23" height="23" rx="7" fill="none" stroke="#FFFFFF" stroke-width="3"></rect>
+                    <circle cx="24" cy="24" r="6.3" fill="none" stroke="#FFFFFF" stroke-width="3"></circle>
+                    <circle cx="32.8" cy="15.2" r="2.1" fill="#FFFFFF"></circle>
+                  </svg>
+                  <span id="igPreview">@espacocortintas</span>
+                </div>
+              </div>
+
+              <div class="addressLine" id="addressPreview">Av. Carlos Roberto Costa, 977 - Veneza, Iguatu - CE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ART_SIZE = 900;
+    const PRESET_STORAGE_KEY = "banner-presets-v1";
+    const DEMO = {
+      brand: "Espaço Cor",
+      offer: "OFERTA DA SEMANA",
+      title: "TINTA AUTOMOTIVA\nPOLIÉSTER WEG\n900ML",
+      pricePrefix: "A PARTIR DE",
+      price: "R$39,90",
+      cta: "COMPRE AGORA!",
+      note: "Consulte cores",
+      wa: "(88) 99621-3293",
+      ig: "@espacocortintas",
+      offerScale: "100",
+      titleScale: "100",
+      priceScale: "100",
+      ctaScale: "100",
+      contactScale: "100",
+      addressScale: "100",
+      iconSize: "56",
+      address: "Av. Carlos Roberto Costa, 977 - Veneza, Iguatu - CE",
+      scale: "1.12",
+      productX: "-18",
+      productY: "-118",
+      logoScale: "1.28",
+      logoX: "0",
+      logoY: "0"
+    };
+
+    const state = {
+      productSrc: "",
+      productName: "Nenhum arquivo selecionado",
+      productShadowSrc: "",
+      logoSrc: "",
+      logoName: "Nenhum arquivo selecionado"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+
+    const refs = {
+      brandInput: $("#brandInput"),
+      offerInput: $("#offerInput"),
+      offerScaleInput: $("#offerScaleInput"),
+      offerScaleValue: $("#offerScaleValue"),
+      titleInput: $("#titleInput"),
+      titleScaleInput: $("#titleScaleInput"),
+      titleScaleValue: $("#titleScaleValue"),
+      pricePrefixInput: $("#pricePrefixInput"),
+      priceInput: $("#priceInput"),
+      priceScaleInput: $("#priceScaleInput"),
+      priceScaleValue: $("#priceScaleValue"),
+      ctaInput: $("#ctaInput"),
+      ctaScaleInput: $("#ctaScaleInput"),
+      ctaScaleValue: $("#ctaScaleValue"),
+      noteInput: $("#noteInput"),
+      waInput: $("#waInput"),
+      igInput: $("#igInput"),
+      contactScaleInput: $("#contactScaleInput"),
+      contactScaleValue: $("#contactScaleValue"),
+      iconSizeInput: $("#iconSizeInput"),
+      iconSizeValue: $("#iconSizeValue"),
+      addressInput: $("#addressInput"),
+      addressScaleInput: $("#addressScaleInput"),
+      addressScaleValue: $("#addressScaleValue"),
+      scaleInput: $("#scaleInput"),
+      scaleValue: $("#scaleValue"),
+      productXInput: $("#productXInput"),
+      productXValue: $("#productXValue"),
+      productYInput: $("#productYInput"),
+      productYValue: $("#productYValue"),
+      logoScaleInput: $("#logoScaleInput"),
+      logoScaleValue: $("#logoScaleValue"),
+      logoXInput: $("#logoXInput"),
+      logoXValue: $("#logoXValue"),
+      logoYInput: $("#logoYInput"),
+      logoYValue: $("#logoYValue"),
+      productFile: $("#productFile"),
+      logoFile: $("#logoFile"),
+      clearProductBtn: $("#clearProductBtn"),
+      clearLogoBtn: $("#clearLogoBtn"),
+      restoreBtn: $("#restoreBtn"),
+      exportBtn: $("#exportBtn"),
+      presetSelect: $("#presetSelect"),
+      presetNameInput: $("#presetNameInput"),
+      savePresetBtn: $("#savePresetBtn"),
+      applyPresetBtn: $("#applyPresetBtn"),
+      deletePresetBtn: $("#deletePresetBtn"),
+      exportPresetBtn: $("#exportPresetBtn"),
+      importPresetFile: $("#importPresetFile"),
+      statusNote: $("#statusNote"),
+      productMeta: $("#productMeta"),
+      logoMeta: $("#logoMeta"),
+      stage: $("#stage"),
+      previewScaler: $("#previewScaler"),
+      art: $("#art"),
+      logoStage: $("#logoStage"),
+      brandTop: $("#brandTop"),
+      brandBottom: $("#brandBottom"),
+      logo: $("#logo"),
+      offerPreview: $("#offerPreview"),
+      titlePreview: $("#titlePreview"),
+      pricePrefixPreview: $("#pricePrefixPreview"),
+      pricePreview: $("#pricePreview"),
+      ctaPreview: $("#ctaPreview"),
+      notePreview: $("#notePreview"),
+      waPreview: $("#waPreview"),
+      igPreview: $("#igPreview"),
+      addressPreview: $("#addressPreview"),
+      product: $("#product"),
+      productShadowShape: $("#productShadowShape"),
+      productFloorShadow: $("#productFloorShadow"),
+      productPlaceholder: $("#productPlaceholder")
+    };
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function setDemoValues() {
+      refs.brandInput.value = DEMO.brand;
+      refs.offerInput.value = DEMO.offer;
+      refs.offerScaleInput.value = DEMO.offerScale;
+      refs.titleInput.value = DEMO.title;
+      refs.titleScaleInput.value = DEMO.titleScale;
+      refs.pricePrefixInput.value = DEMO.pricePrefix;
+      refs.priceInput.value = DEMO.price;
+      refs.priceScaleInput.value = DEMO.priceScale;
+      refs.ctaInput.value = DEMO.cta;
+      refs.ctaScaleInput.value = DEMO.ctaScale;
+      refs.noteInput.value = DEMO.note;
+      refs.waInput.value = DEMO.wa;
+      refs.igInput.value = DEMO.ig;
+      refs.contactScaleInput.value = DEMO.contactScale;
+      refs.iconSizeInput.value = DEMO.iconSize;
+      refs.addressInput.value = DEMO.address;
+      refs.addressScaleInput.value = DEMO.addressScale;
+      refs.scaleInput.value = DEMO.scale;
+      refs.productXInput.value = DEMO.productX;
+      refs.productYInput.value = DEMO.productY;
+      refs.logoScaleInput.value = DEMO.logoScale;
+      refs.logoXInput.value = DEMO.logoX;
+      refs.logoYInput.value = DEMO.logoY;
+    }
+
+    function splitBrand(value) {
+      const parts = (value || DEMO.brand).trim().split(/\s+/).filter(Boolean);
+      if (parts.length <= 1) {
+        return { top: parts[0] || "MARCA", bottom: "" };
+      }
+      return {
+        top: parts.slice(0, -1).join(" "),
+        bottom: parts.slice(-1).join(" ")
+      };
+    }
+
+    function slugify(value) {
+      return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "banner";
+    }
+
+    function presetFileName(value) {
+      return `${slugify(value || "preset")}.json`;
+    }
+
+    function normalizeSettings(source = {}) {
+      const settings = {
+        brand: String(source.brand ?? DEMO.brand),
+        offer: String(source.offer ?? DEMO.offer),
+        title: String(source.title ?? DEMO.title),
+        pricePrefix: String(source.pricePrefix ?? DEMO.pricePrefix),
+        price: String(source.price ?? DEMO.price),
+        cta: String(source.cta ?? DEMO.cta),
+        note: String(source.note ?? DEMO.note),
+        wa: String(source.wa ?? DEMO.wa),
+        ig: String(source.ig ?? DEMO.ig),
+        offerScale: String(source.offerScale ?? DEMO.offerScale),
+        titleScale: String(source.titleScale ?? DEMO.titleScale),
+        priceScale: String(source.priceScale ?? DEMO.priceScale),
+        ctaScale: String(source.ctaScale ?? DEMO.ctaScale),
+        contactScale: String(source.contactScale ?? DEMO.contactScale),
+        addressScale: String(source.addressScale ?? DEMO.addressScale),
+        iconSize: String(source.iconSize ?? DEMO.iconSize),
+        address: String(source.address ?? DEMO.address),
+        scale: String(source.scale ?? DEMO.scale),
+        productX: String(source.productX ?? DEMO.productX),
+        productY: String(source.productY ?? DEMO.productY),
+        logoScale: String(source.logoScale ?? DEMO.logoScale),
+        logoX: String(source.logoX ?? DEMO.logoX),
+        logoY: String(source.logoY ?? DEMO.logoY)
+      };
+
+      if (Object.prototype.hasOwnProperty.call(source, "productSrc")) {
+        settings.productSrc = typeof source.productSrc === "string" ? source.productSrc : "";
+      }
+      if (Object.prototype.hasOwnProperty.call(source, "productName")) {
+        settings.productName = typeof source.productName === "string" ? source.productName : "";
+      }
+      if (Object.prototype.hasOwnProperty.call(source, "logoSrc")) {
+        settings.logoSrc = typeof source.logoSrc === "string" ? source.logoSrc : "";
+      }
+      if (Object.prototype.hasOwnProperty.call(source, "logoName")) {
+        settings.logoName = typeof source.logoName === "string" ? source.logoName : "";
+      }
+
+      return settings;
+    }
+
+    function collectSettings(includeAssets = false) {
+      const settings = normalizeSettings({
+        brand: refs.brandInput.value,
+        offer: refs.offerInput.value,
+        title: refs.titleInput.value,
+        pricePrefix: refs.pricePrefixInput.value,
+        price: refs.priceInput.value,
+        cta: refs.ctaInput.value,
+        note: refs.noteInput.value,
+        wa: refs.waInput.value,
+        ig: refs.igInput.value,
+        offerScale: refs.offerScaleInput.value,
+        titleScale: refs.titleScaleInput.value,
+        priceScale: refs.priceScaleInput.value,
+        ctaScale: refs.ctaScaleInput.value,
+        contactScale: refs.contactScaleInput.value,
+        addressScale: refs.addressScaleInput.value,
+        iconSize: refs.iconSizeInput.value,
+        address: refs.addressInput.value,
+        scale: refs.scaleInput.value,
+        productX: refs.productXInput.value,
+        productY: refs.productYInput.value,
+        logoScale: refs.logoScaleInput.value,
+        logoX: refs.logoXInput.value,
+        logoY: refs.logoYInput.value
+      });
+
+      if (includeAssets) {
+        if (state.productSrc) {
+          settings.productSrc = state.productSrc;
+          settings.productName = state.productName;
+        }
+        if (state.logoSrc) {
+          settings.logoSrc = state.logoSrc;
+          settings.logoName = state.logoName;
+        }
+      }
+
+      return settings;
+    }
+
+    function loadPresetLibrary() {
+      try {
+        const raw = window.localStorage.getItem(PRESET_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .filter((item) => item && typeof item.name === "string" && item.name.trim())
+          .map((item) => ({ name: item.name.trim(), settings: normalizeSettings(item.settings || {}) }));
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function savePresetLibrary(library) {
+      window.localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(library));
+    }
+
+    function refreshPresetSelect(selectedName = "") {
+      const presets = loadPresetLibrary();
+      const current = selectedName || refs.presetSelect.value;
+      refs.presetSelect.innerHTML = "";
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = presets.length ? "Selecione uma predefinição" : "Sem predefinições salvas";
+      refs.presetSelect.appendChild(placeholder);
+
+      presets.forEach((preset) => {
+        const option = document.createElement("option");
+        option.value = preset.name;
+        option.textContent = preset.name;
+        refs.presetSelect.appendChild(option);
+      });
+
+      if (current && presets.some((preset) => preset.name === current)) {
+        refs.presetSelect.value = current;
+      } else {
+        refs.presetSelect.value = "";
+      }
+    }
+
+    async function applySettings(rawSettings, options = {}) {
+      const { preserveAssetsIfMissing = false } = options;
+      const settings = normalizeSettings(rawSettings || {});
+
+      refs.brandInput.value = settings.brand;
+      refs.offerInput.value = settings.offer;
+      refs.titleInput.value = settings.title;
+      refs.pricePrefixInput.value = settings.pricePrefix;
+      refs.priceInput.value = settings.price;
+      refs.ctaInput.value = settings.cta;
+      refs.noteInput.value = settings.note;
+      refs.waInput.value = settings.wa;
+      refs.igInput.value = settings.ig;
+      refs.offerScaleInput.value = settings.offerScale;
+      refs.titleScaleInput.value = settings.titleScale;
+      refs.priceScaleInput.value = settings.priceScale;
+      refs.ctaScaleInput.value = settings.ctaScale;
+      refs.contactScaleInput.value = settings.contactScale;
+      refs.addressScaleInput.value = settings.addressScale;
+      refs.iconSizeInput.value = settings.iconSize;
+      refs.addressInput.value = settings.address;
+      refs.scaleInput.value = settings.scale;
+      refs.productXInput.value = settings.productX;
+      refs.productYInput.value = settings.productY;
+      refs.logoScaleInput.value = settings.logoScale;
+      refs.logoXInput.value = settings.logoX;
+      refs.logoYInput.value = settings.logoY;
+
+      if (Object.prototype.hasOwnProperty.call(rawSettings, "productSrc") || !preserveAssetsIfMissing) {
+        state.productSrc = settings.productSrc || "";
+        state.productName = settings.productSrc ? (settings.productName || "Produto importado") : "Nenhum arquivo selecionado";
+        state.productShadowSrc = state.productSrc
+          ? await createProductShadow(state.productSrc).catch(() => state.productSrc)
+          : "";
+        refs.productFile.value = "";
+      }
+
+      if (Object.prototype.hasOwnProperty.call(rawSettings, "logoSrc") || !preserveAssetsIfMissing) {
+        state.logoSrc = settings.logoSrc || "";
+        state.logoName = settings.logoSrc ? (settings.logoName || "Logo importada") : "Nenhum arquivo selecionado";
+        refs.logoFile.value = "";
+      }
+
+      updatePreview();
+    }
+
+    function titleSize(text) {
+      const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+      const longest = lines.reduce((max, line) => Math.max(max, line.length), 0);
+      if (lines.length >= 4 || longest > 18) return 36;
+      if (longest > 15) return 40;
+      return 44;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function getOpaqueBounds(imageData) {
+      const { width, height, data } = imageData;
+      let minX = width;
+      let minY = height;
+      let maxX = -1;
+      let maxY = -1;
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          const alpha = data[(y * width + x) * 4 + 3];
+          if (alpha > 10) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (maxX < 0 || maxY < 0) {
+        return { minX: 0, minY: 0, maxX: width - 1, maxY: height - 1 };
+      }
+
+      return { minX, minY, maxX, maxY };
+    }
+
+    async function prepareProductAsset(src) {
+      return await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const width = img.naturalWidth || img.width;
+          const height = img.naturalHeight || img.height;
+          const sourceCanvas = document.createElement("canvas");
+          sourceCanvas.width = width;
+          sourceCanvas.height = height;
+          const sourceContext = sourceCanvas.getContext("2d", { willReadFrequently: true });
+          sourceContext.drawImage(img, 0, 0, width, height);
+
+          const bounds = getOpaqueBounds(sourceContext.getImageData(0, 0, width, height));
+          const pad = Math.max(14, Math.round(Math.max(width, height) * 0.02));
+          const cropX = Math.max(0, bounds.minX - pad);
+          const cropY = Math.max(0, bounds.minY - pad);
+          const cropWidth = Math.min(width - cropX, bounds.maxX - bounds.minX + 1 + pad * 2);
+          const cropHeight = Math.min(height - cropY, bounds.maxY - bounds.minY + 1 + pad * 2);
+
+          const croppedCanvas = document.createElement("canvas");
+          croppedCanvas.width = cropWidth;
+          croppedCanvas.height = cropHeight;
+          const croppedContext = croppedCanvas.getContext("2d");
+          croppedContext.drawImage(sourceCanvas, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+
+          resolve({
+            src: croppedCanvas.toDataURL("image/png"),
+            width: cropWidth,
+            height: cropHeight
+          });
+        };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function applyProductPreset(width, height) {
+      const ratio = width / Math.max(height, 1);
+
+      let scale = 1.18;
+      let x = -12;
+      let y = -86;
+
+      if (ratio > 0.9) {
+        scale = 1.12;
+        x = -18;
+        y = -118;
+      } else if (ratio < 0.58) {
+        scale = 1.24;
+        x = -38;
+        y = -72;
+      }
+
+      refs.scaleInput.value = clamp(scale, Number(refs.scaleInput.min), Number(refs.scaleInput.max)).toFixed(2);
+      refs.productXInput.value = String(clamp(x, Number(refs.productXInput.min), Number(refs.productXInput.max)));
+      refs.productYInput.value = String(clamp(y, Number(refs.productYInput.min), Number(refs.productYInput.max)));
+    }
+
+    async function createProductShadow(src) {
+      return await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const width = img.naturalWidth || img.width;
+          const height = img.naturalHeight || img.height;
+          const pad = Math.max(32, Math.round(Math.max(width, height) * 0.08));
+
+          const base = document.createElement("canvas");
+          base.width = width;
+          base.height = height;
+          const baseContext = base.getContext("2d");
+          baseContext.drawImage(img, 0, 0, width, height);
+          baseContext.globalCompositeOperation = "source-in";
+          baseContext.fillStyle = "rgba(10, 53, 130, 0.46)";
+          baseContext.fillRect(0, 0, width, height);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width + pad * 2;
+          canvas.height = height + pad * 2;
+          const context = canvas.getContext("2d");
+          context.filter = `blur(${Math.max(18, Math.round(Math.max(width, height) * 0.015))}px)`;
+          context.drawImage(base, pad, pad, width, height);
+          context.filter = "none";
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function syncPreviewScale() {
+      const rect = refs.stage.getBoundingClientRect();
+      const scale = Math.min((rect.width - 56) / ART_SIZE, (rect.height - 56) / ART_SIZE, 1);
+      refs.previewScaler.style.width = `${ART_SIZE * scale}px`;
+      refs.previewScaler.style.height = `${ART_SIZE * scale}px`;
+      refs.art.style.transform = `scale(${scale})`;
+      refs.art.style.transformOrigin = "top left";
+    }
+
+    function updatePreview() {
+      const brand = splitBrand(refs.brandInput.value);
+      const offer = refs.offerInput.value.trim();
+      const title = (refs.titleInput.value || DEMO.title).trim() || DEMO.title;
+      const pricePrefix = refs.pricePrefixInput.value.trim();
+      const note = refs.noteInput.value.trim();
+      const offerScale = Number(refs.offerScaleInput.value) / 100;
+      const titleScale = Number(refs.titleScaleInput.value) / 100;
+      const priceScale = Number(refs.priceScaleInput.value) / 100;
+      const ctaScale = Number(refs.ctaScaleInput.value) / 100;
+      const contactScale = Number(refs.contactScaleInput.value) / 100;
+      const addressScale = Number(refs.addressScaleInput.value) / 100;
+
+      refs.brandTop.textContent = brand.top.toUpperCase();
+      refs.brandBottom.textContent = (brand.bottom || brand.top).toUpperCase();
+      refs.offerPreview.textContent = offer;
+      refs.offerPreview.classList.toggle("isHidden", !offer);
+      refs.titlePreview.innerHTML = escapeHtml(title).replace(/\n/g, "<br>");
+      refs.offerPreview.style.fontSize = `${15 * offerScale}px`;
+      refs.titlePreview.style.fontSize = `${titleSize(title) * titleScale}px`;
+      refs.pricePrefixPreview.textContent = pricePrefix || DEMO.pricePrefix;
+      refs.pricePrefixPreview.classList.toggle("isHidden", !pricePrefix);
+      refs.pricePreview.textContent = refs.priceInput.value.trim() || DEMO.price;
+      refs.pricePreview.style.fontSize = `${78 * priceScale}px`;
+      refs.ctaPreview.textContent = refs.ctaInput.value.trim() || DEMO.cta;
+      refs.ctaPreview.style.fontSize = `${34 * ctaScale}px`;
+      refs.notePreview.textContent = note || DEMO.note;
+      refs.notePreview.classList.toggle("isHidden", !note);
+      refs.waPreview.textContent = refs.waInput.value.trim() || DEMO.wa;
+      refs.igPreview.textContent = refs.igInput.value.trim() || DEMO.ig;
+      refs.waPreview.style.fontSize = `${18 * contactScale}px`;
+      refs.igPreview.style.fontSize = `${18 * contactScale}px`;
+      refs.addressPreview.textContent = refs.addressInput.value.trim() || DEMO.address;
+      refs.addressPreview.style.fontSize = `${20 * addressScale}px`;
+
+      refs.offerScaleValue.textContent = `${refs.offerScaleInput.value}%`;
+      refs.titleScaleValue.textContent = `${refs.titleScaleInput.value}%`;
+      refs.priceScaleValue.textContent = `${refs.priceScaleInput.value}%`;
+      refs.ctaScaleValue.textContent = `${refs.ctaScaleInput.value}%`;
+      refs.contactScaleValue.textContent = `${refs.contactScaleInput.value}%`;
+      refs.addressScaleValue.textContent = `${refs.addressScaleInput.value}%`;
+      refs.scaleValue.textContent = `${Math.round(Number(refs.scaleInput.value) * 100)}%`;
+      refs.productXValue.textContent = refs.productXInput.value;
+      refs.productYValue.textContent = refs.productYInput.value;
+      refs.logoScaleValue.textContent = `${Math.round(Number(refs.logoScaleInput.value) * 100)}%`;
+      refs.logoXValue.textContent = refs.logoXInput.value;
+      refs.logoYValue.textContent = refs.logoYInput.value;
+      refs.iconSizeValue.textContent = `${refs.iconSizeInput.value}px`;
+
+      refs.art.style.setProperty("--product-scale", refs.scaleInput.value);
+      refs.art.style.setProperty("--product-x", `${refs.productXInput.value}px`);
+      refs.art.style.setProperty("--product-y", `${refs.productYInput.value}px`);
+      refs.art.style.setProperty("--logo-scale", refs.logoScaleInput.value);
+      refs.art.style.setProperty("--logo-x", `${refs.logoXInput.value}px`);
+      refs.art.style.setProperty("--logo-y", `${refs.logoYInput.value}px`);
+      refs.art.style.setProperty("--contact-icon-size", `${refs.iconSizeInput.value}px`);
+
+      refs.productMeta.textContent = state.productName;
+      refs.logoMeta.textContent = state.logoName;
+
+      if (state.productSrc) {
+        refs.product.src = state.productSrc;
+        refs.product.style.display = "block";
+        refs.productShadowShape.src = state.productShadowSrc || state.productSrc;
+        refs.productShadowShape.style.display = "block";
+        refs.productFloorShadow.style.display = "block";
+        refs.productPlaceholder.style.display = "none";
+      } else {
+        refs.product.removeAttribute("src");
+        refs.product.style.display = "none";
+        refs.productShadowShape.removeAttribute("src");
+        refs.productShadowShape.style.display = "none";
+        refs.productFloorShadow.style.display = "none";
+        refs.productPlaceholder.style.display = "block";
+      }
+
+      if (state.logoSrc) {
+        refs.logo.src = state.logoSrc;
+        refs.logoStage.classList.add("hasLogo");
+      } else {
+        refs.logo.removeAttribute("src");
+        refs.logoStage.classList.remove("hasLogo");
+      }
+
+      syncPreviewScale();
+    }
+
+    function bindFile(input, kind) {
+      input.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async () => {
+          if (kind === "product") {
+            const prepared = await prepareProductAsset(reader.result).catch(() => null);
+            state.productSrc = prepared ? prepared.src : reader.result;
+            state.productName = file.name;
+            state.productShadowSrc = await createProductShadow(state.productSrc).catch(() => state.productSrc);
+            if (prepared) {
+              applyProductPreset(prepared.width, prepared.height);
+            }
+          } else {
+            state.logoSrc = reader.result;
+            state.logoName = file.name;
+          }
+          updatePreview();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearAsset(kind) {
+      if (kind === "product") {
+        state.productSrc = "";
+        state.productName = "Nenhum arquivo selecionado";
+        state.productShadowSrc = "";
+        refs.productFile.value = "";
+      } else {
+        state.logoSrc = "";
+        state.logoName = "Nenhum arquivo selecionado";
+        refs.logoFile.value = "";
+      }
+      updatePreview();
+    }
+
+    function saveCurrentPreset() {
+      const name = refs.presetNameInput.value.trim() || slugify(refs.brandInput.value || "preset");
+      refs.presetNameInput.value = name;
+
+      const existing = loadPresetLibrary().filter((preset) => preset.name !== name);
+      const completePreset = { name, settings: collectSettings(true) };
+
+      try {
+        savePresetLibrary([...existing, completePreset]);
+        refreshPresetSelect(name);
+        refs.statusNote.textContent = "Predefinição salva com os assets atuais.";
+      } catch (error) {
+        try {
+          savePresetLibrary([...existing, { name, settings: collectSettings(false) }]);
+          refreshPresetSelect(name);
+          refs.statusNote.textContent = "Predefinição salva sem as imagens para evitar limite do navegador.";
+        } catch (secondError) {
+          refs.statusNote.textContent = "Não foi possível salvar a predefinição local.";
+        }
+      }
+    }
+
+    async function applySelectedPreset() {
+      const name = refs.presetSelect.value;
+      if (!name) {
+        refs.statusNote.textContent = "Escolha uma predefinição salva para aplicar.";
+        return;
+      }
+
+      const preset = loadPresetLibrary().find((item) => item.name === name);
+      if (!preset) {
+        refs.statusNote.textContent = "A predefinição selecionada não foi encontrada.";
+        refreshPresetSelect();
+        return;
+      }
+
+      refs.presetNameInput.value = preset.name;
+      await applySettings(preset.settings, { preserveAssetsIfMissing: true });
+      refs.statusNote.textContent = "Predefinição aplicada.";
+    }
+
+    function deleteSelectedPreset() {
+      const name = refs.presetSelect.value;
+      if (!name) {
+        refs.statusNote.textContent = "Escolha uma predefinição salva para excluir.";
+        return;
+      }
+
+      const filtered = loadPresetLibrary().filter((preset) => preset.name !== name);
+      savePresetLibrary(filtered);
+      refreshPresetSelect();
+      refs.statusNote.textContent = "Predefinição excluída.";
+    }
+
+    function exportCurrentPreset() {
+      const name = refs.presetNameInput.value.trim() || slugify(refs.brandInput.value || "preset");
+      refs.presetNameInput.value = name;
+      const payload = {
+        version: 1,
+        name,
+        exportedAt: new Date().toISOString(),
+        settings: collectSettings(true)
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = presetFileName(name);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1200);
+      refs.statusNote.textContent = "Predefinição exportada em JSON.";
+    }
+
+    function importPresetFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            const rawSettings = parsed && typeof parsed === "object"
+              ? (parsed.settings && typeof parsed.settings === "object" ? parsed.settings : parsed)
+              : null;
+
+            if (!rawSettings || typeof rawSettings !== "object") {
+              throw new Error("JSON inválido");
+            }
+
+            const importedName = parsed.name || file.name.replace(/\.[^.]+$/, "");
+            refs.presetNameInput.value = importedName;
+            await applySettings(rawSettings, { preserveAssetsIfMissing: true });
+            refs.statusNote.textContent = "Predefinição importada.";
+            resolve();
+          } catch (error) {
+            reject(error);
+          } finally {
+            refs.importPresetFile.value = "";
+          }
+        };
+        reader.onerror = reject;
+        reader.readAsText(file, "utf-8");
+      });
+    }
+
+    function walkNodes(source, target, callback) {
+      callback(source, target);
+      const sourceChildren = Array.from(source.children);
+      const targetChildren = Array.from(target.children);
+      sourceChildren.forEach((child, index) => walkNodes(child, targetChildren[index], callback));
+    }
+
+    function inlineStyles(source, target) {
+      const computed = getComputedStyle(source);
+      const styleText = Array.from(computed)
+        .map((property) => `${property}:${computed.getPropertyValue(property)};`)
+        .join("");
+      target.setAttribute("style", styleText);
+    }
+    async function renderWithFallback(scale) {
+      const clone = refs.art.cloneNode(true);
+      walkNodes(refs.art, clone, inlineStyles);
+      clone.style.transform = "none";
+      clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+
+      const serialized = new XMLSerializer().serializeToString(clone);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ART_SIZE * scale}" height="${ART_SIZE * scale}" viewBox="0 0 ${ART_SIZE} ${ART_SIZE}"><foreignObject width="${ART_SIZE}" height="${ART_SIZE}">${serialized}</foreignObject></svg>`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const image = new Image();
+
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = url;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = ART_SIZE * scale;
+      canvas.height = ART_SIZE * scale;
+      const context = canvas.getContext("2d", { alpha: false });
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      return canvas;
+    }
+
+    async function renderCanvas(scale) {
+      updatePreview();
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      await Promise.all(
+        Array.from(refs.art.querySelectorAll("img"))
+          .filter((img) => img.src)
+          .map((img) => img.decode ? img.decode().catch(() => undefined) : Promise.resolve())
+      );
+
+      const previousTransform = refs.art.style.transform;
+      refs.art.style.transform = "none";
+
+      try {
+        if (window.html2canvas) {
+          return await window.html2canvas(refs.art, {
+            backgroundColor: null,
+            scale,
+            useCORS: true,
+            logging: false,
+            width: ART_SIZE,
+            height: ART_SIZE,
+            windowWidth: ART_SIZE,
+            windowHeight: ART_SIZE
+          });
+        }
+        return await renderWithFallback(scale);
+      } catch (error) {
+        return await renderWithFallback(scale);
+      } finally {
+        refs.art.style.transform = previousTransform;
+        syncPreviewScale();
+      }
+    }
+
+    async function exportBanner() {
+      refs.exportBtn.disabled = true;
+      refs.exportBtn.textContent = "Preparando...";
+      refs.statusNote.textContent = "Renderizando banner...";
+
+      try {
+        const canvas = await renderCanvas(3);
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Falha ao gerar PNG")), "image/png");
+        });
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `${slugify(refs.brandInput.value || "banner")}-azul-branco.png`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1200);
+
+        refs.statusNote.textContent = "Exportação concluída.";
+        refs.exportBtn.textContent = "Exportar PNG 3x";
+      } catch (error) {
+        console.error(error);
+        refs.statusNote.textContent = "A exportação falhou. Verifique o console do navegador.";
+        refs.exportBtn.textContent = "Falha na exportação";
+        setTimeout(() => {
+          refs.exportBtn.textContent = "Exportar PNG 3x";
+        }, 1600);
+      } finally {
+        refs.exportBtn.disabled = false;
+      }
+    }
+
+    async function runSelfTest() {
+      try {
+        await renderCanvas(1);
+        document.documentElement.dataset.selftest = "ok";
+        document.title = "selftest-ok";
+      } catch (error) {
+        document.documentElement.dataset.selftest = `error:${error.message}`;
+        document.title = "selftest-error";
+      }
+    }
+
+    [
+      refs.brandInput,
+      refs.offerInput,
+      refs.offerScaleInput,
+      refs.titleInput,
+      refs.titleScaleInput,
+      refs.pricePrefixInput,
+      refs.priceInput,
+      refs.priceScaleInput,
+      refs.ctaInput,
+      refs.ctaScaleInput,
+      refs.noteInput,
+      refs.waInput,
+      refs.igInput,
+      refs.contactScaleInput,
+      refs.iconSizeInput,
+      refs.addressInput,
+      refs.addressScaleInput,
+      refs.scaleInput,
+      refs.productXInput,
+      refs.productYInput,
+      refs.logoScaleInput,
+      refs.logoXInput,
+      refs.logoYInput
+    ].forEach((element) => {
+      element.addEventListener("input", updatePreview);
+      element.addEventListener("change", updatePreview);
+    });
+
+    refs.clearProductBtn.addEventListener("click", () => clearAsset("product"));
+    refs.clearLogoBtn.addEventListener("click", () => clearAsset("logo"));
+    refs.restoreBtn.addEventListener("click", () => {
+      setDemoValues();
+      clearAsset("product");
+      clearAsset("logo");
+      refs.presetNameInput.value = slugify(refs.brandInput.value || "preset");
+      updatePreview();
+      refs.statusNote.textContent = "Exemplo restaurado.";
+    });
+    refs.exportBtn.addEventListener("click", exportBanner);
+    refs.savePresetBtn.addEventListener("click", saveCurrentPreset);
+    refs.applyPresetBtn.addEventListener("click", () => {
+      applySelectedPreset().catch(() => {
+        refs.statusNote.textContent = "Falha ao aplicar a predefinição.";
+      });
+    });
+    refs.deletePresetBtn.addEventListener("click", deleteSelectedPreset);
+    refs.exportPresetBtn.addEventListener("click", exportCurrentPreset);
+    refs.importPresetFile.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      importPresetFile(file).catch(() => {
+        refs.statusNote.textContent = "Não foi possível importar a predefinição.";
+      });
+    });
+    refs.presetSelect.addEventListener("change", () => {
+      if (refs.presetSelect.value) {
+        refs.presetNameInput.value = refs.presetSelect.value;
+      }
+    });
+
+    bindFile(refs.productFile, "product");
+    bindFile(refs.logoFile, "logo");
+
+    setDemoValues();
+    refs.presetNameInput.value = slugify(refs.brandInput.value || "preset");
+    refreshPresetSelect();
+    updatePreview();
+
+    window.addEventListener("resize", syncPreviewScale);
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(syncPreviewScale);
+      observer.observe(refs.stage);
+    }
+
+    if (new URLSearchParams(window.location.search).has("selftest")) {
+      window.addEventListener("load", () => setTimeout(runSelfTest, 900));
+    }
+  </script>
+</body>
+</html>
